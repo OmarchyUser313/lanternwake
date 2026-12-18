@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LANTERNWAKE — A Duel of Tides</title>
+  <meta name="description" content="LANTERNWAKE — A Duel of Tides. A fast, original tidal card duel across Reef, Current and Abyss.">
+  <meta name="theme-color" content="#071a26">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071a26'/%3E%3Ccircle cx='32' cy='26' r='11' fill='%23f6c667'/%3E%3Cpath d='M8 44c8 0 8-5 16-5s8 5 16 5 8-5 16-5' stroke='%235fe0e6' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="backdrop" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="mist mist-a"></div>
+      <div class="mist mist-b"></div>
+      <div class="waterline"></div>
+    </div>
+
+    <!-- ------------------------------------------------ title -->
+    <section id="screen-title" class="screen title-screen">
+      <div class="title-wrap">
+        <div class="title-emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="emblem-svg">
+            <circle cx="60" cy="54" r="34" fill="none" stroke="rgba(246,198,103,.35)" stroke-width="1.5"/>
+            <circle cx="60" cy="54" r="24" fill="rgba(246,198,103,.14)"/>
+            <path d="M60 26c-9 8-13 17-13 26 0 10 6 17 13 20 7-3 13-10 13-20 0-9-4-18-13-26Z" fill="#f6c667"/>
+            <path d="M60 34v34M60 48l-7-6M60 54l8-7" stroke="rgba(7,26,38,.5)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M14 92c9 0 9-6 18-6s9 6 18 6 9-6 18-6 9 6 18 6 9-6 18-6" stroke="#5fe0e6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+            <path d="M22 104c7 0 7-4 14-4s7 4 14 4 7-4 14-4 7 4 14 4 7-4 14-4 7 4 14 4" stroke="#5fe0e6" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".45"/>
+          </svg>
+        </div>
+        <p class="title-kicker">A Duel of Tides</p>
+        <h1 class="title-logo" aria-label="LANTERNWAKE"><span>LANTERN</span><span class="logo-wake">WAKE</span></h1>
+        <p class="title-sub">Three tidal lanes. Twenty cards. Ten Resolve. Out-play the rival before the lantern gutters.</p>
+        <div class="title-actions">
+          <button class="btn-primary btn-enter" id="btn-enter" type="button">Enter the Tide</button>
+          <button class="btn-ghost" id="btn-title-rules" type="button">How to Play</button>
+        </div>
+        <ul class="title-suits" aria-label="The four suits">
+          <li class="suit-pill suit-shell"><span class="pill-icon"><svg class="suit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 18 3 9 12 3c9 6 7 15 0 18Z" fill="currentColor"/></svg></span>Shell · Bulwark</li>
+          <li class="suit-pill suit-coral"><span class="pill-icon"><svg class="suit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V10M12 15 7 11M12 13l5-5M7 11V6M7 11 4 8M17 8V4M17 8l3-2M12 10V5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>Coral · Flare</li>
+          <li class="suit-pill suit-kelp"><span class="pill-icon"><svg class="suit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-2.2-4 2.2-6 0-10s2.2-6 0-9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 18.5c-3.2 0-5.2-1.8-6.4-4 3.2 0 5.2 1.2 6.4 4ZM12 14c3.2 0 5.2-1.8 6.4-4-3.2 0-5.2 1.2-6.4 4Z" fill="currentColor"/></svg></span>Kelp · Bloom</li>
+          <li class="suit-pill suit-squall"><span class="pill-icon"><svg class="suit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.2h5.2L9.2 22 19 10.4h-5.4L15 2h-1.5Z" fill="currentColor"/></svg></span>Squall · Gust</li>
+        </ul>
+        <p class="title-foot">Seed <span id="title-seed">random</span> · Press M for sound · Built by Trackwell AI Fleet</p>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ game -->
+    <section id="screen-game" class="screen game-screen hidden">
+      <header class="hud">
+        <div class="hud-left">
+          <span class="hud-logo">LANTERNWAKE</span>
+          <span class="hud-round" id="hud-round">Round 1 <small>of 8</small></span>
+        </div>
+        <div class="hud-actions">
+          <button class="hud-btn" id="btn-hint" type="button" title="Suggest a play (H)">Hint <kbd>H</kbd></button>
+          <button class="hud-btn" id="btn-undo" type="button" title="Undo your last play (Z)">Undo <kbd>Z</kbd></button>
+          <button class="hud-btn" id="btn-rules" type="button" title="Rules and controls">Rules</button>
+          <button class="hud-btn" id="btn-sound" type="button" title="Toggle sound (M)" aria-pressed="true">Sound on</button>
+          <button class="hud-btn hud-btn-quiet" id="btn-title" type="button" title="Back to the title screen">Title</button>
+        </div>
+      </header>
+
+      <div class="arena">
+        <div class="bar rival-bar">
+          <div class="bar-identity">
+            <span class="bar-name">The Rival</span>
+            <span class="bar-sub" id="rival-energy-label">Energy 3/3</span>
+          </div>
+          <div class="energy" id="rival-energy" aria-label="Rival energy"></div>
+          <div class="resolve">
+            <span class="resolve-label">Resolve</span>
+            <div class="resolve-track"><div class="resolve-fill rival" id="rival-resolve-fill"></div></div>
+            <span class="resolve-num" id="rival-resolve-num">10</span>
+          </div>
+          <div class="rival-hand" id="rival-hand" aria-label="Rival hand"></div>
+        </div>
+
+        <div class="lanes" id="lanes" aria-label="The three lanes"></div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div class="bar player-bar">
+          <div class="bar-identity">
+            <span class="bar-name">You</span>
+            <span class="bar-sub" id="player-energy-label">Energy 3/3</span>
+          </div>
+          <div class="energy" id="player-energy" aria-label="Your energy"></div>
+          <div class="resolve">
+            <span class="resolve-label">Resolve</span>
+            <div class="resolve-track"><div class="resolve-fill player" id="player-resolve-fill"></div></div>
+            <span class="resolve-num" id="player-resolve-num">10</span>
+          </div>
+          <div class="player-bar-hint" id="player-bar-hint">Click a card, then a lane</div>
+        </div>
+
+        <div class="hand-zone">
+          <div class="hand" id="hand" aria-label="Your hand"></div>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn-end" id="btn-end" type="button">End Turn <kbd>Space</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ result -->
+    <section id="screen-result" class="screen result-screen hidden"></section>
+
+    <!-- ------------------------------------------------ rules modal -->
+    <div id="rules-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <div class="modal-backdrop" data-close="rules"></div>
+      <div class="modal-panel">
+        <header class="modal-head">
+          <h2 id="rules-title">How to Duel</h2>
+          <button class="modal-close" id="btn-rules-close" type="button" aria-label="Close rules">Close ✕</button>
+        </header>
+        <div class="modal-body">
+          <section class="rule-block">
+            <h3>The goal</h3>
+            <p>Both sides start with <strong>10 Resolve</strong>. Win lanes to wear the rival down to 0. If Resolve is still level after round 8, higher Resolve wins — and a dead-level duel goes to sudden-death tiebreak rounds (higher Resolve, then lane power, then lanes won) until one lantern holds.</p>
+          </section>
+          <section class="rule-block">
+            <h3>A round</h3>
+            <ol>
+              <li>You get <strong>3 energy</strong> in rounds 1–2, <strong>4</strong> in rounds 3–4, and <strong>5</strong> from round 5 on.</li>
+              <li>You start with 4 cards and draw 2 each new round (hand limit 7). Spend energy to play cards into Reef, Current or Abyss — at most 4 cards per side per lane.</li>
+              <li>The rival studies the tide at the start of every round and commits to its strongest legal sequence, then reveals its cards one at a time after you end your turn.</li>
+              <li>Lanes resolve: the higher <strong>effective power</strong> wins the lane. Ties deal nothing.</li>
+            </ol>
+          </section>
+          <section class="rule-block">
+            <h3>Damage</h3>
+            <p>A lane win deals <strong>1</strong> damage, <strong>+1</strong> if the power margin there is <strong>4 or more</strong>, plus <strong>+1 per Coral card</strong> in the winning lane (up to +2 Flare per lane). Damage is dealt to the loser's Resolve.</p>
+          </section>
+          <section class="rule-block">
+            <h3>The four suits</h3>
+            <div class="rule-suits">
+              <div class="rule-suit suit-shell"><span class="rs-icon"><svg class="suit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 18 3 9 12 3c9 6 7 15 0 18Z" fill="currentColor"/></svg></span><div><strong>Shell — Bulwark.</strong> +2 power if another friendly card is in that lane.</div></div>
+              <div class="rule-suit suit-coral"><span class="rs-icon"><svg class="suit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V10M12 15 7 11M12 13l5-5M7 11V6M7 11 4 8M17 8V4M17 8l3-2M12 10V5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><div><strong>Coral — Flare.</strong> +1 damage when you win that lane, up to +2 per lane.</div></div>
+              <div class="rule-suit suit-kelp"><span class="rs-icon"><svg class="suit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-2.2-4 2.2-6 0-10s2.2-6 0-9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 18.5c-3.2 0-5.2-1.8-6.4-4 3.2 0 5.2 1.2 6.4 4ZM12 14c3.2 0 5.2-1.8 6.4-4-3.2 0-5.2 1.2-6.4 4Z" fill="currentColor"/></svg></span><div><strong>Kelp — Bloom.</strong> Each other friendly card in that lane gets +1 power.</div></div>
+              <div class="rule-suit suit-squall"><span class="rs-icon"><svg class="suit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.2h5.2L9.2 22 19 10.4h-5.4L15 2h-1.5Z" fill="currentColor"/></svg></span><div><strong>Squall — Gust.</strong> Each enemy card in that lane loses 1 power (never below 0 per card).</div></div>
+            </div>
+            <p class="rule-harmony"><strong>Harmony:</strong> when a suit appears at least twice in a lane, each card of that suit gets +1 power. Abilities combine deterministically; every card's effective power is shown on the table.</p>
+          </section>
+          <section class="rule-block">
+            <h3>Controls</h3>
+            <ul class="rule-keys">
+              <li><kbd>Click</kbd> a card, then a lane — or click a lane, then a card.</li>
+              <li><kbd>1</kbd>–<kbd>7</kbd> select a card · <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> play into Reef / Current / Abyss</li>
+              <li><kbd>Z</kbd> undo your last play · <kbd>H</kbd> hint · <kbd>M</kbd> sound · <kbd>Space</kbd> / <kbd>Enter</kbd> end turn</li>
+            </ul>
+          </section>
+        </div>
+        <footer class="modal-foot">
+          <button class="btn-primary" id="btn-rules-close-bottom" type="button">Back to the Tide</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
